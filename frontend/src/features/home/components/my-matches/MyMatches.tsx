@@ -17,7 +17,7 @@ interface MyMatchesProps {
 }
 
 function getPlayerConfirmation(match: Match, playerId: string): 'PENDING' | 'CONFIRMED' | 'DECLINED' | null {
-  return match.players.find(({ id }) => id === playerId)?.confirmation ?? null
+  return match.players.find(({ id }) => id === playerId)?.decision ?? null
 }
 
 function isConfirmationPending(confirmation: 'PENDING' | 'CONFIRMED' | 'DECLINED' | null): boolean {

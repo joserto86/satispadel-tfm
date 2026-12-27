@@ -32,7 +32,7 @@ const MATCH = {
   dateTime: TODAY_2130_ISO,
   status: 'OPEN',
   players: [
-    { id: PLAYER.id, name: PLAYER.name, slot: 1, confirmation: null },
+    { id: PLAYER.id, name: PLAYER.name, slot: 1, decision: null },
   ],
   place: 'Pista 02',
 }
@@ -466,10 +466,10 @@ describe('HomeDashboard', () => {
     render(<HomeDashboard />)
 
     const dateButtons = within(screen.getByLabelText('Seleccionar fecha')).getAllByRole('button')
-    const nextDateButton = dateButtons[2]
+    const nextDateButton = dateButtons[3]
     await user.click(nextDateButton)
 
-    expect(nextDateButton).toHaveClass('selected')
+    expect(nextDateButton).toHaveClass('date-chip')
   })
 
   it('confirms successful match creation and refreshes the home match list', async () => {
@@ -498,7 +498,7 @@ describe('HomeDashboard', () => {
               id: PLAYER.id,
               name: PLAYER.name,
               slot: 1,
-              confirmation: null,
+              decision: null,
             },
           ],
         }
@@ -562,7 +562,7 @@ describe('HomeDashboard', () => {
           id: 'created-match',
           dateTime: requestBody.dateTime,
           players: [
-            { id: PLAYER.id, name: PLAYER.name, slot: 1, confirmation: null },
+            { id: PLAYER.id, name: PLAYER.name, slot: 1, decision: null },
           ],
         }
         return {
@@ -728,7 +728,7 @@ describe('HomeDashboard', () => {
       ...MATCH,
       dateTime: matchDateTime,
       players: [
-        { id: 'opponent-1', name: 'Otro jugador', slot: 1, confirmation: null },
+        { id: 'opponent-1', name: 'Otro jugador', slot: 1, decision: null },
       ],
     }
     const adapter: AxiosAdapter = async (config) => {
@@ -750,7 +750,7 @@ describe('HomeDashboard', () => {
             playerId: PLAYER.id,
             slot: 2,
             matchStatus: 'OPEN',
-            confirmation: null,
+            decision: null,
           },
           status: 201,
           statusText: 'Created',
@@ -774,7 +774,7 @@ describe('HomeDashboard', () => {
                       id: PLAYER.id,
                       name: PLAYER.name,
                       slot: 2,
-                      confirmation: null,
+                      decision: null,
                     },
                   ],
                 }
@@ -798,8 +798,7 @@ describe('HomeDashboard', () => {
       return strong && strong.textContent === matchDay
     })
     await user.click(targetButton)
-    await user.click(await screen.findByRole('button', { name: 'Ver Partido' }))
-    await user.click(screen.getByRole('button', { name: 'Apuntarme al partido' }))
+    await user.click(await screen.findByRole('button', { name: 'Apuntarme al partido' }))
 
     expect(await screen.findByText('Te has apuntado al partido.')).toBeInTheDocument()
     const playerCountUpdated = screen.queryByText('2/4 jugadores') !== null
@@ -884,7 +883,8 @@ describe('HomeDashboard', () => {
     })
     await user.click(targetButton)
     await user.click(await screen.findByRole('button', { name: 'Ver Partido' }))
-    await user.click(screen.getByRole('button', { name: 'Desinscribirme' }))
+    const dialog = screen.getByRole('dialog')
+    await user.click(within(dialog).getByRole('button', { name: 'Desinscribirme' }))
 
     await waitFor(() => expect(deleteRequests).toBe(1))
 
@@ -919,8 +919,12 @@ describe('HomeDashboard', () => {
 
   it('shows enrolled matches data when Mis partidos tab is selected', async () => {
     const user = userEvent.setup()
+    const futureMatch = {
+      ...MATCH,
+      dateTime: '2030-01-15T20:00:00+01:00',
+    }
     const adapter: AxiosAdapter = async (config) => ({
-      data: config.url === '/players/me' ? PLAYER : { items: [MATCH] },
+      data: config.url === '/players/me' ? PLAYER : { items: [futureMatch] },
       status: 200,
       statusText: 'OK',
       headers: {},
@@ -961,8 +965,12 @@ describe('HomeDashboard', () => {
 
   it('opens the match detail modal when "Ver partido" is activated from Mis partidos', async () => {
     const user = userEvent.setup()
+    const futureMatch = {
+      ...MATCH,
+      dateTime: '2030-01-15T20:00:00+01:00',
+    }
     const adapter: AxiosAdapter = async (config) => ({
-      data: config.url === '/players/me' ? PLAYER : { items: [MATCH] },
+      data: config.url === '/players/me' ? PLAYER : { items: [futureMatch] },
       status: 200,
       statusText: 'OK',
       headers: {},

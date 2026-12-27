@@ -21,31 +21,31 @@ const PLAYER: Player = {
 
 const enrolledMatch: Match = {
   id: 'match-1',
-  dateTime: '2026-12-25T18:30:00+01:00',
+  dateTime: '2030-01-01T18:30:00+01:00',
   status: 'OPEN',
   players: [
-    { id: PLAYER.id, name: PLAYER.name, slot: 1, confirmation: null },
-    { id: 'player-2', name: 'Otro jugador', slot: 2, confirmation: null },
+    { id: PLAYER.id, name: PLAYER.name, slot: 1, decision: null },
+    { id: 'player-2', name: 'Otro jugador', slot: 2, decision: null },
   ],
   place: 'Pista 01',
 }
 
 const completedMatch: Match = {
   id: 'match-2',
-  dateTime: '2026-12-26T17:00:00+01:00',
+  dateTime: '2030-01-02T17:00:00+01:00',
   status: 'COMPLETED',
   players: [
-    { id: PLAYER.id, name: PLAYER.name, slot: 1, confirmation: 'CONFIRMED' },
+    { id: PLAYER.id, name: PLAYER.name, slot: 1, decision: 'CONFIRMED' },
   ],
   place: 'Pista 02',
 }
 
 const confirmedMatch: Match = {
   id: 'match-3',
-  dateTime: '2026-12-27T20:00:00+01:00',
+  dateTime: '2030-01-03T20:00:00+01:00',
   status: 'OPEN',
   players: [
-    { id: PLAYER.id, name: PLAYER.name, slot: 1, confirmation: null },
+    { id: PLAYER.id, name: PLAYER.name, slot: 1, decision: null },
   ],
   place: null,
 }
@@ -55,7 +55,7 @@ const completedPendingMatch: Match = {
   dateTime: '2026-12-28T20:00:00+01:00',
   status: 'COMPLETED',
   players: [
-    { id: PLAYER.id, name: PLAYER.name, slot: 1, confirmation: null },
+    { id: PLAYER.id, name: PLAYER.name, slot: 1, decision: null },
   ],
   place: 'Pista 05',
 }
@@ -65,8 +65,8 @@ const cancelledFutureMatch: Match = {
   dateTime: '2026-12-29T19:00:00+01:00',
   status: 'CANCELLED',
   players: [
-    { id: PLAYER.id, name: PLAYER.name, slot: 1, confirmation: null },
-    { id: 'player-2', name: 'Otro jugador', slot: 2, confirmation: null },
+    { id: PLAYER.id, name: PLAYER.name, slot: 1, decision: null },
+    { id: 'player-2', name: 'Otro jugador', slot: 2, decision: null },
   ],
   place: 'Pista 03',
 }
@@ -76,7 +76,7 @@ const cancelledPastMatch: Match = {
   dateTime: '2026-12-10T19:00:00+01:00',
   status: 'CANCELLED',
   players: [
-    { id: PLAYER.id, name: PLAYER.name, slot: 1, confirmation: null },
+    { id: PLAYER.id, name: PLAYER.name, slot: 1, decision: null },
   ],
   place: 'Pista 04',
 }
@@ -102,7 +102,7 @@ describe('MyMatches', () => {
     const otherPlayerMatch: Match = {
       ...completedMatch,
       id: 'other-match',
-      players: [{ id: 'player-99', name: 'Otro', slot: 1, confirmation: null }],
+      players: [{ id: 'player-99', name: 'Otro', slot: 1, decision: null }],
     }
 
     render(<MyMatches {...baseProps} myMatches={[enrolledMatch, otherPlayerMatch]} />)
@@ -192,7 +192,7 @@ describe('MyMatches', () => {
       ...completedPendingMatch,
       id: 'match-5',
       players: [
-        { id: PLAYER.id, name: PLAYER.name, slot: 1, confirmation: 'CONFIRMED' },
+        { id: PLAYER.id, name: PLAYER.name, slot: 1, decision: 'CONFIRMED' },
       ],
       place: 'Pista 03',
     }

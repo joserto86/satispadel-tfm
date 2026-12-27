@@ -4,7 +4,7 @@ export interface MatchPlayer {
   id: string
   name: string
   slot: number
-  confirmation: 'PENDING' | 'CONFIRMED' | 'DECLINED' | null
+  decision: 'PENDING' | 'CONFIRMED' | 'DECLINED' | null
 }
 
 export interface Match {
